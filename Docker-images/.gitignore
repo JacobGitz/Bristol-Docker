@@ -1,0 +1,5 @@
+# 1) ignore everything in this directory
+*
+
+# 3) never ignore the .gitignore itself
+!.gitignore

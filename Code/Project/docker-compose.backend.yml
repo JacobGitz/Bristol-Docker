@@ -1,0 +1,38 @@
+services:
+  backend:
+    build: ./Controller+fastapi
+    devices:
+    - /dev:/dev
+    environment:
+    - TZ=America/New_York
+    image: amscope-camera-backend:camera-1
+    ports:
+    - 8002:8000
+    privileged: true
+    restart: unless-stopped
+  cam2:
+    build: ./Controller+fastapi
+    container_name: cam2
+    devices:
+    - /dev:/dev
+    environment:
+      PORT: '8000'
+      TZ: America/New_York
+    image: amscope-camera-backend:cam2
+    ports:
+    - 8001:8000
+    privileged: true
+    restart: unless-stopped
+  cam3:
+    build: ./Controller+fastapi
+    container_name: cam3
+    devices:
+    - /dev:/dev
+    environment:
+      PORT: '8000'
+      TZ: America/New_York
+    image: amscope-camera-backend:cam3
+    ports:
+    - 8003:8000
+    privileged: true
+    restart: unless-stopped
